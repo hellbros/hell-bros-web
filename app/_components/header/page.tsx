@@ -43,8 +43,9 @@ const Header = () => {
   const locale = useLocale();
   const nextLocale = otherLocale(locale);
   // This page's path after the language ('' on the home page). Away from home,
-  // the logo and the section links go back to it.
-  const page = (usePathname() ?? '/').replace(/^\/es(?=\/|$)/, '').replace(/^\/$/, '');
+  // the logo and the section links go back to it. English pages are built
+  // under /en (the middleware rewrites the root to it), so both prefixes go.
+  const page = (usePathname() ?? '/').replace(/^\/(en|es)(?=\/|$)/, '').replace(/^\/$/, '');
   const onHome = page === '';
   const sm = useMediaQuery('(max-width: 700px)');
   const hasScrolled = useScroll();
